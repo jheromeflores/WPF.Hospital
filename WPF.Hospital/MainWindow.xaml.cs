@@ -1,0 +1,46 @@
+﻿using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using WPF.Hospital.Service.Interface;
+
+namespace WPF.Hospital
+{
+    /// <summary>
+    /// Interaction logic for MainWindow.xaml
+    /// </summary>
+    public partial class MainWindow : Window
+    {
+        private readonly IPatientService _patientService;
+        public MainWindow(IPatientService patientService)
+        {
+            InitializeComponent();
+            _patientService = patientService;
+            this.WindowState = WindowState.Maximized;
+        }
+
+        private void btnAddPatient_Click(object sender, RoutedEventArgs e)
+        {
+            AddPatient addPatient = new AddPatient(_patientService);
+            addPatient.ShowDialog();
+        }
+
+        private void btnAllPatients_Click(object sender, RoutedEventArgs e)
+        {
+            AllPatients allPatients = new AllPatients(_patientService);
+            allPatients.ShowDialog();
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            DeletePatient deletePatient = new DeletePatient(_patientService);
+            deletePatient.ShowDialog();
+        }
+    }
+}
